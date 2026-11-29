@@ -1,0 +1,29 @@
+# Changelog
+
+## 1.0.0 (2026-11-29)
+
+First packaged release. The simulator, mean-field model, clearance law, window edges and dosing rule of
+the study's analysis notebooks, refactored into a documented Python package with regression tests that
+reproduce the notebook code exactly, input validation, a command-line interface, examples, a law-versus-simulation validation script,
+a model description and a continuous-integration workflow.
+
+## Development history (before packaging)
+
+The model was developed in dated analysis notebooks before it was packaged. Milestones:
+
+* **2026-08-24 to 2026-09-24**: first phage-antibiotic models in Colab notebooks.
+* **2026-10-02 to 2026-10-12**: main model notebook; deterministic phage-antibiotic-host model and first
+  stochastic simulator.
+* **2026-10-15**: stochastic simulation of drug-tolerant and phage-resistant subpopulations; timing maps.
+* **2026-10-18**: growth-dependent T4 adsorption, burst size and latent period (Nabergoj et al. 2018);
+  lower window edge at phage take-off minus 1.1 h; cross-checks against an exact (Gillespie) simulator at
+  reduced scale; time-step checks.
+* **2026-10-19**: semi-analytic clearance law from birth-death (Kendall) lineage survival in the mean-field
+  environment.
+* **2026-10-25**: analysis of narrow delay bands where the law and the simulator disagree (replay and clamp
+  experiments on the phage path).
+* **2026-10-28 to 2026-11-04**: equivalence of the solver with a published closed form; volume scaling;
+  comparisons with published experiments.
+* **2026-11-25 to 2026-11-27**: control time, upper window edge and the combined dosing rule, tested on
+  freshly drawn conditions with predictions fixed before simulation.
+* **2026-11-27 to 2026-11-29**: volume scaling and state-conditioned analyses of the narrow delay bands.
