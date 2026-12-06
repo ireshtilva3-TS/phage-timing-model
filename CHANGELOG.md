@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (2026-12-06)
+
+Adds the code of every Colab notebook cell in `phage-clearing-chain/notebook-code/` (with the text each cell printed), the printed scoring of N31, an updated `phage-clearing-chain/README.md`, and corrects the citation metadata (`CITATION.cff` now cites the concept DOI 10.5281/zenodo.24658169, which always resolves to the latest version). The `phagetiming` package itself is unchanged (`__version__` stays 1.0.0).
+
+## 1.1.0 (2026-12-06)
+
+Adds `phage-clearing-chain/`: the pre-registered tests N29 to N32 of the paper (closure, draws, exact tail law and the whole chain against a tau-leaping simulator), their design texts and fingerprints, the 60-condition data file, result tables and a README. The `phagetiming` package is unchanged.
+
 ## 1.0.0 (2026-11-29)
 
 First packaged release. The simulator, mean-field model, clearance law, window edges and dosing rule of

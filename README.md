@@ -1,6 +1,6 @@
 # phagetiming
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658170.svg)](https://doi.org/10.5281/zenodo.24658170)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658169.svg)](https://doi.org/10.5281/zenodo.24658169)
 
 **Stochastic and semi-analytic models of phage-antibiotic dosing order and timing.**
 
@@ -107,6 +107,10 @@ Set `PHAGETIMING_QUICK=1` to run any example as a few-second smoke test.
 python -m pytest
 ```
 
+## Pre-registered tests of the closure and exact-tail-law chain
+
+The folder [`phage-clearing-chain/`](phage-clearing-chain/) holds the code, pre-registered design texts, data and results of the tests N29 to N32 reported in the accompanying paper, and the code of the Colab notebook cells they came from. It is separate from the `phagetiming` package: the tests ran with the cell files in that folder, not through the package. See its README.
+
 ## Limitations
 
 All results are statements about the model; it has not been fitted to or validated against laboratory
@@ -119,7 +123,7 @@ of antibiotic delay where the stochastic simulator clears far fewer wells; see
 If you use this software, please cite it:
 
 > Tilva, I. (2026). *phagetiming: stochastic and semi-analytic models of phage-antibiotic dosing order and
-> timing* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24658170
+> timing* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24658169 (concept DOI, always the latest version; each version also has its own DOI)
 
 Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 

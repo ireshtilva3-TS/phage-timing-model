@@ -27,7 +27,8 @@ This folder sits inside the `phage-timing-model` repository, which also holds th
 | `code/` | `cell6prep_sim5.py` (simulator and literature tables, run first); `step90n29_cell.py` … `step90n32_cell.py` (the pre-registered test cells, unchanged from the versions that ran); `run_n29/30/31/32_local.py` (runners); `setup_env.sh` |
 | `data/` | `step45_predictions.csv`: the 60 Latin-hypercube conditions (seed 4500) used by every test |
 | `design/` | Pre-registration texts for N29, N30, N31 (criteria, thresholds, stated probabilities, fingerprints) |
-| `results/` | Per-cell and per-criterion tables for N29, N30 (with per-well tails) and N32 (cells, criteria; per-well tails on Zenodo) |
+| `notebook-code/` | All Colab notebook code cells in order, with printed output, and an index |
+| `results/` | Per-cell and per-criterion tables for N29, N30 (with per-well tails) and N32 (cells, criteria, per-well tails) |
 | `CHECKSUMS.sha256` | SHA-256 of every file in this repository |
 
 ## Requirements
@@ -65,12 +66,16 @@ Every cell prints its design fingerprint before any simulated well is read. A co
 
 For every test the cell list, criteria, thresholds, the author's stated probability that each criterion would pass, and a SHA-256 fingerprint of the design were fixed before any simulated well was read. Failed criteria were not re-scored. See `design/`.
 
+## Notebook code
+
+`notebook-code/` holds every code cell of the Colab notebook the work was run in (`ALL_CELLS.py`, one section per cell), the text each cell printed (`ALL_OUTPUTS.txt`) and `INDEX.md`, which lists the cells. Cells 0 to 5 are earlier, exploratory fits of the model to published experimental data (Torres-Barcelo 2014); they are not part of the pre-registered tests and are not used by the paper's chain. Cells 6 to 60 are the exploratory and development steps (including the closure, N21, in cell 56). Cells 64, 65 and 66 are the cells of N29, N30 and N32 as they ran on Colab; `code/` holds the same code; the N29 and N30 files there end with one extra blank line, and N32 is byte-identical.
+
 ## Known gaps in this release
 
-- N31 result tables (`step90n31_cells.csv`, `_criteria.csv`, `_tails.csv`) are not yet in `results/`. The N31 cell and runner are here, so they can be regenerated (seeds are fixed).
-- N32 per-well tails (`step90n32_tails.csv`, 2.5 MB) are not in this folder; they are deposited with the archive release.
+- N31 per-cell result tables (`step90n31_cells.csv`, `_criteria.csv`, `_tails.csv`) are not included: they were written on a local computer and could not be recovered. `results/n31/N31_printed_scoring_summary.md` gives the scoring as printed. Running `code/run_n31_local.py` regenerates the tables (seeds are fixed).
 - The N32 scoring table printed by its cell listed the N31 stated probabilities instead of the N32 ones registered in the design text. Thresholds were identical and no outcome changed. The Brier sum was recomputed with the registered probabilities.
 - The runners `run_n29/30/31/32_local.py` are conveniences for running without Colab; the test cells themselves are unmodified.
+- `code/cell6prep_sim5.py` is the simulator cell without comments; the notebook copy (`notebook-code/ALL_CELLS.py`, cell 63) has the same code plus comments and a final print line.
 
 ## Licence
 
