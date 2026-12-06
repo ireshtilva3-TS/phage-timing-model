@@ -1,0 +1,77 @@
+# phage-clearing-chain
+
+Code, pre-registered test designs and result tables for the paper
+
+> Predicting the clearing of phage-and-antibiotic-treated bacterial wells from the model parameters alone: a pre-registered, simulator-internal test of a closure and exact-tail-law chain.
+
+[AUTHOR: add paper DOI / preprint link, authors, and Zenodo DOI when available]
+
+## What this is
+
+A parameter-only chain that predicts the probability that a small culture is cleared when a phage dose is followed by an antibiotic after a delay:
+
+1. mean-field ODE to 4 h;
+2. second-order moment closure of the 4 h state (sensitive cells, infected cells, free phage);
+3. Gaussian or log-normal draws from that state (rule C switches to log-normal where more than 5% of Gaussian draws are non-positive);
+4. exact tail law p = exp(-M), from Kendall's backward survival equation solved along the mean-field path from each drawn state.
+
+The chain is tested against a tau-leaping simulator of the same equations (`sim5`, in `code/cell6prep_sim5.py`). **All agreement is with a simulator of the same equations. No laboratory data are used.**
+
+
+This folder sits inside the `phage-timing-model` repository, which also holds the separate `phagetiming` package (`src/phagetiming`). The pre-registered tests here were run with the cell files in `code/` (simulator `sim5` from `cell6prep_sim5.py`), not through the package. The closure (N21), the Gaussian / log-normal draws with rule C and the test cells exist only in this folder.
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `code/` | `cell6prep_sim5.py` (simulator and literature tables, run first); `step90n29_cell.py` … `step90n32_cell.py` (the pre-registered test cells, unchanged from the versions that ran); `run_n29/30/31/32_local.py` (runners); `setup_env.sh` |
+| `data/` | `step45_predictions.csv`: the 60 Latin-hypercube conditions (seed 4500) used by every test |
+| `design/` | Pre-registration texts for N29, N30, N31 (criteria, thresholds, stated probabilities, fingerprints) |
+| `results/` | Per-cell and per-criterion tables for N29, N30 (with per-well tails) and N32 (cells, criteria; per-well tails on Zenodo) |
+| `CHECKSUMS.sha256` | SHA-256 of every file in this repository |
+
+## Requirements
+
+Python 3.9+ with `numpy`, `pandas`, `scipy`, `numba` (`pip install -r requirements.txt`, or `./code/setup_env.sh` to make a local virtual environment in `.venv`).
+
+## Running
+
+Local (no Colab, no Google Drive), from `code/`:
+
+```
+python3 run_n30_local.py --smoke   # about 7 minutes, 3 cells x 30 wells, results not meaningful
+python3 run_n30_local.py           # about 2-3 h; resumable: run again after any interruption
+python3 run_n31_local.py           # about 3-4 h; resumable
+python3 run_n32_local.py           # about 4-6 h; resumable
+python3 run_n29_local.py
+```
+
+Outputs go to `runs/`. In Colab, run `cell6prep_sim5.py` first in the same session, put `step45_predictions.csv` in the output folder, and then paste the test cell.
+
+Every cell prints its design fingerprint before any simulated well is read. A correct run of N30 prints a fingerprint starting `b895ba42deb6fd65`; N31 starts `88a438b9daee7cfe`; N29 starts `0ccf501117c23fe4`; N32 starts `b9fc891d1b8e308f`. Runs use the seed blocks below, so results are reproducible.
+
+## Tests and seed blocks
+
+| Test | Question | Volume m | Seeds | Cell file SHA-256 (first 16) |
+|---|---|---|---|---|
+| N29 | Closure and draws against states from simulated wells | 1 | 9970000-9979999 | 503df2c55f3fb914 |
+| N30 | Tail law applied to each simulated well; whole chain | 1 | 9980000-9989999 | b4b884af37544090 |
+| N31 | Whole chain, blind to outcomes | 1/8 | 9990000-9999999 | c92f9aecd76ae10286b7 |
+| N32 | Whole chain, blind to outcomes | 1/4 | 10000000-10009999 | 05561c9d6b55298f |
+
+(N31 hash shown to 16 characters: `c92f9aecd76ae102`.)
+
+## Pre-registration
+
+For every test the cell list, criteria, thresholds, the author's stated probability that each criterion would pass, and a SHA-256 fingerprint of the design were fixed before any simulated well was read. Failed criteria were not re-scored. See `design/`.
+
+## Known gaps in this release
+
+- N31 result tables (`step90n31_cells.csv`, `_criteria.csv`, `_tails.csv`) are not yet in `results/`. The N31 cell and runner are here, so they can be regenerated (seeds are fixed).
+- N32 per-well tails (`step90n32_tails.csv`, 2.5 MB) are not in this folder; they are deposited with the archive release.
+- The N32 scoring table printed by its cell listed the N31 stated probabilities instead of the N32 ones registered in the design text. Thresholds were identical and no outcome changed. The Brier sum was recomputed with the registered probabilities.
+- The runners `run_n29/30/31/32_local.py` are conveniences for running without Colab; the test cells themselves are unmodified.
+
+## Licence
+
+MIT, see `LICENSE`.
