@@ -109,7 +109,7 @@ python -m pytest
 
 ## Pre-registered tests of the closure and exact-tail-law chain
 
-The folder [`phage-clearing-chain/`](phage-clearing-chain/) holds the code, pre-registered design texts, data and results of the tests N29 to N32 reported in the accompanying paper, and the code of the Colab notebook cells they came from. It is separate from the `phagetiming` package: the tests ran with the cell files in that folder, not through the package. See its README.
+The folder [`phage-clearing-chain/`](phage-clearing-chain/) holds the code, pre-registered design texts, data and results of the tests N29 to N32 reported in the accompanying paper, and the code of the Colab notebook cells they came from. It also holds two post-hoc analyses (a mean-state baseline and a timing of the chain against the simulator) that are not part of the pre-registered tests. It is separate from the `phagetiming` package: the tests ran with the cell files in that folder, not through the package. See its README.
 
 ## Limitations
 

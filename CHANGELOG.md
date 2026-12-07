@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 (2026-12-07)
+
+Adds to `phage-clearing-chain/`: the post-hoc mean-state baseline (`results/baseline/baseline_meanstate.csv`), the timing of the chain against the simulator (`results/timing/timing_table.csv`), the script that produces both (`code/bench_and_scan.py`) and a note describing them (`design/NOTE_posthoc_baseline_and_timing.md`). These are not pre-registered and no test was re-scored. Also fixes the N31 cell-file hash in `phage-clearing-chain/README.md` (it now shows the first 16 characters like the other rows), regenerates `phage-clearing-chain/CHECKSUMS.sha256` (the README entry no longer matched since 1.2.1), and lets `.gitignore` keep the archived result tables. The `phagetiming` package itself is unchanged (`__version__` stays 1.0.0).
+
 ## 1.2.1 (2026-12-07) 
 
 Fills in the paper reference in phage-clearing-chain/README.md. No code or data changes.

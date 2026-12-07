@@ -24,11 +24,11 @@ This folder sits inside the `phage-timing-model` repository, which also holds th
 
 | Folder | Contents |
 |---|---|
-| `code/` | `cell6prep_sim5.py` (simulator and literature tables, run first); `step90n29_cell.py` … `step90n32_cell.py` (the pre-registered test cells, unchanged from the versions that ran); `run_n29/30/31/32_local.py` (runners); `setup_env.sh` |
+| `code/` | `cell6prep_sim5.py` (simulator and literature tables, run first); `step90n29_cell.py` … `step90n32_cell.py` (the pre-registered test cells, unchanged from the versions that ran); `run_n29/30/31/32_local.py` (runners); `setup_env.sh`; `bench_and_scan.py` (post-hoc timing and mean-state baseline, not a registered test) |
 | `data/` | `step45_predictions.csv`: the 60 Latin-hypercube conditions (seed 4500) used by every test |
-| `design/` | Pre-registration texts for N29, N30, N31 (criteria, thresholds, stated probabilities, fingerprints) |
+| `design/` | Pre-registration texts for N29, N30, N31, N32 (criteria, thresholds, stated probabilities, fingerprints); `NOTE_posthoc_baseline_and_timing.md` (describes the two post-hoc analyses, which are not registered) |
 | `notebook-code/` | All Colab notebook code cells in order, with printed output, and an index |
-| `results/` | Per-cell and per-criterion tables for N29, N30 (with per-well tails) and N32 (cells, criteria, per-well tails) |
+| `results/` | Per-cell and per-criterion tables for N29, N30 (with per-well tails) and N32 (cells, criteria, per-well tails); the printed scoring of N31; `baseline/baseline_meanstate.csv` and `timing/timing_table.csv` (post-hoc, see below) |
 | `CHECKSUMS.sha256` | SHA-256 of every file in this repository |
 
 ## Requirements
@@ -57,10 +57,8 @@ Every cell prints its design fingerprint before any simulated well is read. A co
 |---|---|---|---|---|
 | N29 | Closure and draws against states from simulated wells | 1 | 9970000-9979999 | 503df2c55f3fb914 |
 | N30 | Tail law applied to each simulated well; whole chain | 1 | 9980000-9989999 | b4b884af37544090 |
-| N31 | Whole chain, blind to outcomes | 1/8 | 9990000-9999999 | c92f9aecd76ae10286b7 |
+| N31 | Whole chain, blind to outcomes | 1/8 | 9990000-9999999 | c92f9aecd76ae102 |
 | N32 | Whole chain, blind to outcomes | 1/4 | 10000000-10009999 | 05561c9d6b55298f |
-
-(N31 hash shown to 16 characters: `c92f9aecd76ae102`.)
 
 ## Pre-registration
 
@@ -76,6 +74,10 @@ For every test the cell list, criteria, thresholds, the author's stated probabil
 - The N32 scoring table printed by its cell listed the N31 stated probabilities instead of the N32 ones registered in the design text. Thresholds were identical and no outcome changed. The Brier sum was recomputed with the registered probabilities.
 - The runners `run_n29/30/31/32_local.py` are conveniences for running without Colab; the test cells themselves are unmodified.
 - `code/cell6prep_sim5.py` is the simulator cell without comments; the notebook copy (`notebook-code/ALL_CELLS.py`, cell 63) has the same code plus comments and a final print line.
+
+## Post-hoc additions (not pre-registered)
+
+Added in version 1.2.2, after all four tests were scored: a mean-state baseline (the tail law applied to the single mean-field 4 h state, without the closure or draws) for the 26 cells of N30, and a timing of the chain against the simulator for one cell. Both come from `code/bench_and_scan.py`, which loads the archived definitions and does not run the tests. They have no registered criteria and no result was re-scored because of them. Method and numbers are in `design/NOTE_posthoc_baseline_and_timing.md`; data in `results/baseline/` and `results/timing/`. `results/timing/timing_table.csv` was transcribed from the printed output of the run (see the note). Reproduce from the repository root with `python phage-clearing-chain/code/bench_and_scan.py` (writes to `bench_out/`; timings depend on the machine).
 
 ## Licence
 
