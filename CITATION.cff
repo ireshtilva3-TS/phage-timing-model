@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "phagetiming: stochastic and semi-analytic models of phage-antibiotic dosing order and timing"
 type: software
-version: 1.2.0
+version: 1.2.1
 doi: 10.5281/zenodo.24658169
-date-released: 2026-12-06
+date-released: 2026-12-07
 authors:
   - family-names: Tilva
     given-names: Iresh
