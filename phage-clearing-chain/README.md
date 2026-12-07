@@ -4,7 +4,7 @@ Code, pre-registered test designs and result tables for the paper
 
 > Predicting the clearing of phage-and-antibiotic-treated bacterial wells from the model parameters alone: a pre-registered, simulator-internal test of a closure and exact-tail-law chain.
 
-[AUTHOR: Paper: Tilva I. Predicting phage–antibiotic well clearing from model parameters alone (submitted to PLOS Computational Biology, 2026). Author: Iresh Tilva (ORCID 0009-0002-6547-9377). Archive: Zenodo DOI to be added after step B.]
+Paper: Tilva I. Predicting phage–antibiotic well clearing from model parameters alone: a pre-registered, simulator-internal test of a moment-closure and exact tail-law chain (submitted to PLOS Computational Biology, 2026). Author: Iresh Tilva (ORCID 0009-0002-6547-9377). Archive: see the Zenodo DOI in CITATION.cff and in the repository's About box.
 
 ## What this is
 
