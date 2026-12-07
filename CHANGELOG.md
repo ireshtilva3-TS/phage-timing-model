@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-07) 
+
+Fills in the paper reference in phage-clearing-chain/README.md. No code or data changes.
+
 ## 1.2.0 (2026-12-06)
 
 Adds the code of every Colab notebook cell in `phage-clearing-chain/notebook-code/` (with the text each cell printed), the printed scoring of N31, an updated `phage-clearing-chain/README.md`, and corrects the citation metadata (`CITATION.cff` now cites the concept DOI 10.5281/zenodo.24658169, which always resolves to the latest version). The `phagetiming` package itself is unchanged (`__version__` stays 1.0.0).
