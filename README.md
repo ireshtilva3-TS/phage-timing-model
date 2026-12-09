@@ -123,7 +123,7 @@ of antibiotic delay where the stochastic simulator clears far fewer wells; see
 If you use this software, please cite it:
 
 > Tilva, I. (2026). *phagetiming: stochastic and semi-analytic models of phage-antibiotic dosing order and
-> timing* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24658169 (concept DOI, always the latest version; each version also has its own DOI)
+> timing* (Version 1.2.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24658169 (concept DOI, always the latest version; each version also has its own DOI)
 
 Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 
